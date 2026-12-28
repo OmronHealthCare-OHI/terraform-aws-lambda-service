@@ -16,9 +16,8 @@ jobs:
       pull-requests: read
     steps:
       - name: Draft Release
-        uses: release-drafter/release-drafter@v7
+        uses: release-drafter/release-drafter@v8
         with:
-          disable-autolabeler: true
           publish: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
