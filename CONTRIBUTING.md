@@ -4,7 +4,9 @@
 
 Semantic versioning. Git tags have **no `v` prefix** (for example `0.1.0`). On
 each release the moving tags `0` (major), `0.1` (minor), and `latest` are moved
-to the release too, so consumers can pin at the level they want.
+to the release too, so consumers can pin at the level they want. A fix for an
+older version moves only the tags no newer version holds: `1.2.1` after `1.3.0`
+moves `1.2`.
 
 Consumers pin a tag and never reference `main`:
 
@@ -29,6 +31,10 @@ may still break, so prefer exact pins until `1.0.0`.
    version and the notes.
 3. Publish the draft in the Releases tab. That creates the version tag, and the
    moving `major` / `minor` / `latest` tags follow automatically.
+
+A release runs the workflows of its own commit. A fix branched from `1.1.1` or
+older therefore needs `release.yml` and `promote-release.yml` from `main` first,
+or it takes over tags that newer versions hold.
 
 The version bump is read from labels:
 - `version: major` (or a `feat!:` / `fix!:` PR title)
