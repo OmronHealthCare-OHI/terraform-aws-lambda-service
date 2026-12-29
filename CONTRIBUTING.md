@@ -39,10 +39,6 @@ older therefore needs `release.yml` and `promote-release.yml` from `main` first,
 or it takes over tags that newer versions hold, and isn't published to the
 registry.
 
-A release runs the workflows of its own commit. A fix branched from `1.1.1` or
-older therefore needs `release.yml` and `promote-release.yml` from `main` first,
-or it takes over tags that newer versions hold.
-
 The version bump is read from labels:
 - `version: major` (or a `feat!:` / `fix!:` PR title)
 - `version: minor` (a `feat:` PR title)
