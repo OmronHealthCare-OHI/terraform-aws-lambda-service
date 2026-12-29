@@ -197,6 +197,10 @@ module "export" {
    name starts with the repository's name only manages roles below
    `/services/<repository>/`, so the default `/` fails at apply. An older deploy
    role, with `-cicd-` in its name, only manages roles at `/`.
+   **Don't just change the path of a function that is already running.** That deletes
+   the role and creates a new one, and neither kind of deploy role may do both. The
+   function can then be left without a role. A person with enough permissions has to
+   remove the old role first, right before the deploy with the new path.
 5. **The wrong `handler`.** The plan and the apply are fine, and every call fails.
 6. **Two deployments with the same names.** The names come from the context, so two
    pipeline stages with the same `stage` in one account take over each other's
