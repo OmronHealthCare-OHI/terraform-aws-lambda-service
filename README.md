@@ -134,6 +134,10 @@ Remove the old role first, with a role that can, then apply. Through a name-scop
 role the apply deletes the old role and fails to create the new one, leaving the
 function without a role.
 
+After the move, the alias can't go back to a version from before it. Every version
+keeps the role it was published with, and that role is gone. To go back, deploy the
+older artifact again, as a new version.
+
 ### When the log group already exists
 
 Any apply that would create `/aws/lambda/<function>` while it already exists

@@ -201,6 +201,9 @@ module "export" {
    the role and creates a new one, and neither kind of deploy role may do both. The
    function can then be left without a role. A person with enough permissions has to
    remove the old role first, right before the deploy with the new path.
+   After the move, the alias can't go back to a version from before it: every version
+   keeps the role it was published with, and that role is gone. To go back, deploy
+   the older artifact again, as a new version.
 5. **The wrong `handler`.** The plan and the apply are fine, and every call fails.
 6. **Two deployments with the same names.** The names come from the context, so two
    pipeline stages with the same `stage` in one account take over each other's
