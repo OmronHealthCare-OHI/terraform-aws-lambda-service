@@ -6,6 +6,17 @@ write logs and nothing else, and a log group that does not keep logs forever.
 
 ## Usage
 
+Every release since 1.1.2 is published to our private Terraform registry. To
+download it from there, Terraform needs
+[a login](https://github.com/OmronHealthCare-OHI/terraform-credentials-registry#readme):
+
+```hcl
+source  = "registry.connectstudios.com/omron/lambda-service/aws"
+version = "~> 1.1"
+```
+
+Without that login, take it from GitHub, as in this example:
+
 ```hcl
 # Naming and tags come from the shared label module. You state where you deploy
 # once, and pass the resolved context down.
@@ -21,7 +32,7 @@ module "label" {
 }
 
 module "service" {
-  source = "github.com/OmronHealthCare-OHI/terraform-aws-lambda-service?ref=0.1.0"
+  source = "github.com/OmronHealthCare-OHI/terraform-aws-lambda-service?ref=1.1.2"
 
   service_name = "hello-service"
   context      = module.label.context
@@ -36,7 +47,7 @@ module "service" {
 }
 ```
 
-Pin an exact `?ref=` tag on both. Never reference `main`. Full input list in
+From GitHub, pin an exact `?ref=` tag on both. Never reference `main`. Full input list in
 [`examples/complete`](examples/complete/main.tf).
 
 `attributes` is not optional decoration above. Pipeline stages are finer grained
