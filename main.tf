@@ -12,7 +12,7 @@ terraform {
 # context, so region, stage and the ohi:* hierarchy are inputs to the label, not
 # strings assembled in this module.
 module "label" {
-  source = "github.com/OmronHealthCare-OHI/terraform-null-label?ref=1.0.0"
+  source = "github.com/OmronHealthCare-OHI/terraform-null-label?ref=1.1.1"
 
   context = var.context
   name    = var.service_name
@@ -22,7 +22,7 @@ module "label" {
 locals {
   function_name = module.label.id
 
-  # 1.0.0 has no `prefix` output: the id is composed straight from the label
+  # 1.1.1 has no `prefix` output: the id is composed straight from the label
   # order. This is the leading part of it, the segments that carry environment
   # and region, which the boundary conditions role names on.
   name_prefix = join("-", compact([module.label.namespace, module.label.region, module.label.stage]))
@@ -37,7 +37,7 @@ locals {
     [
       local.name_prefix,
       "cicd",
-      module.label.name, # 1.0.0 folds <application>-<service_name>, normalised
+      module.label.name, # 1.1.1 folds <application>-<service_name>, normalised
     ],
     # Must match the label's regex_replace_chars, or the role and function names diverge.
     [for a in module.label.context.attributes : lower(replace(a, "/[^-a-zA-Z0-9]/", ""))],
