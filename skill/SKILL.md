@@ -64,7 +64,7 @@ Required: `service_name`, `context`, `artifact_bucket`, `artifact_key` and
 | `context` | | From `omron/label/null`, with a `region`, and a `stage` or `attributes`. Its delimiter must be `-` |
 | `artifact_bucket` | | The bucket's name, not its ARN |
 | `artifact_version` | | The S3 object's version ID, not a release number |
-| `handler` | `handler.lambdaHandler` | Must match the zip. A bundle in `index.mjs` needs `index.handler` |
+| `handler` | `handler.lambdaHandler` | Must match the zip: `<file>.<exported function>`. If `index.mjs` exports `handler`, that is `index.handler` |
 | `runtime` | `nodejs22.x` | |
 | `architectures` | `["x86_64"]` | Exactly one. `["arm64"]` is cheaper |
 | `memory_size` | `256` | 128 to 2048 MB |
@@ -89,8 +89,10 @@ uses `function_arn` doesn't roll back with it.
 | EventBridge rule or schedule, SNS, S3, event source mapping, IAM policy | `live_alias_arn` |
 
 `live_alias_invoke_arn` is **only** for API Gateway. Elsewhere it isn't a valid
-target. The alias is made after the function's permissions, so a trigger that uses
-one of these needs no `depends_on`.
+target. The alias is made after the function's own permissions, so a trigger that uses
+one of these doesn't have to wait for those. An S3 trigger does have to wait for its
+`aws_lambda_permission`, with `depends_on`: S3 checks that permission when you create
+the `aws_s3_bucket_notification`.
 
 ### A schedule or an API
 
