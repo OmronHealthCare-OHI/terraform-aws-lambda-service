@@ -134,6 +134,10 @@ Remove the old role first, with a role that can, then apply. Through a name-scop
 role the apply deletes the old role and fails to create the new one, leaving the
 function without a role.
 
+After the move, the alias can't go back to a version from before it. Every version
+keeps the role it was published with, and that role is gone. To go back, deploy the
+older artifact again, as a new version.
+
 ### When the log group already exists
 
 Any apply that would create `/aws/lambda/<function>` while it already exists
@@ -233,7 +237,7 @@ applied even where a `default_tags` block is missing.
 | <a name="output_function_name"></a> [function\_name](#output\_function\_name) | Name of the Lambda function |
 | <a name="output_label_context"></a> [label\_context](#output\_label\_context) | The context this module's label resolved to, for composing child labels that inherit the service's naming hierarchy. The leaf name is withheld: the label has a single name slot, so a child that inherited it would compose an id identical to this service's function. Child labels must set their own name, and it replaces this service's rather than nesting under it, so keep child names unique within the project/application hierarchy. |
 | <a name="output_live_alias_arn"></a> [live\_alias\_arn](#output\_live\_alias\_arn) | ARN of the live alias: invoke THIS, it enables instant rollback |
-| <a name="output_live_alias_invoke_arn"></a> [live\_alias\_invoke\_arn](#output\_live\_alias\_invoke\_arn) | Invoke ARN of the live alias, for API Gateway and EventBridge targets |
+| <a name="output_live_alias_invoke_arn"></a> [live\_alias\_invoke\_arn](#output\_live\_alias\_invoke\_arn) | Invoke ARN of the live alias, only for the uri of an API Gateway integration. Everything else, EventBridge included, takes live\_alias\_arn |
 | <a name="output_log_group_arn"></a> [log\_group\_arn](#output\_log\_group\_arn) | ARN of the log group this module owns, for alarms and cross-account log destinations |
 | <a name="output_log_group_name"></a> [log\_group\_name](#output\_log\_group\_name) | Name of the log group this module owns, for metric filters and subscription filters |
 | <a name="output_published_version"></a> [published\_version](#output\_published\_version) | The immutable version this deploy published |

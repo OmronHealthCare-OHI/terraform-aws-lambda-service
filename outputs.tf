@@ -19,7 +19,7 @@ output "live_alias_arn" {
 }
 
 output "live_alias_invoke_arn" {
-  description = "Invoke ARN of the live alias, for API Gateway and EventBridge targets"
+  description = "Invoke ARN of the live alias, only for the uri of an API Gateway integration. Everything else, EventBridge included, takes live_alias_arn"
   value       = aws_lambda_alias.live.invoke_arn
 }
 
