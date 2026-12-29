@@ -21,7 +21,7 @@ Without that login, take it from GitHub, as in this example:
 # Naming and tags come from the shared label module. You state where you deploy
 # once, and pass the resolved context down.
 module "label" {
-  source = "github.com/OmronHealthCare-OHI/terraform-null-label?ref=1.0.0"
+  source = "github.com/OmronHealthCare-OHI/terraform-null-label?ref=1.1.1"
 
   namespace   = "vlt"
   region      = "us"
@@ -63,7 +63,7 @@ the same as passing none.
 Both module repos are public, so `terraform init` fetches them with no
 credentials.
 
-**SOUP:** `terraform-null-label` 1.0.0 wraps
+**SOUP:** `terraform-null-label` 1.1.1 wraps
 [`cloudposse/label/null`](https://registry.terraform.io/modules/cloudposse/label/null/0.25.0)
 0.25.0, so `terraform init` now pulls one third-party module from the Terraform
 Registry (0.1.2 pulled none). Register it as a SOUP entry wherever this module is
@@ -186,7 +186,7 @@ applied even where a `default_tags` block is missing.
 
 | Name | Source | Version |
 | ---- | ------ | ------- |
-| <a name="module_label"></a> [label](#module\_label) | github.com/OmronHealthCare-OHI/terraform-null-label | 1.0.0 |
+| <a name="module_label"></a> [label](#module\_label) | github.com/OmronHealthCare-OHI/terraform-null-label | 1.1.1 |
 
 ### Resources
 
