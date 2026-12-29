@@ -144,7 +144,16 @@ resource "aws_lambda_event_source_mapping" "uploads" {
   event_source_arn = aws_sqs_queue.uploads.arn
   function_name    = module.export.live_alias_arn
 }
+
+module "export" {
+  # …
+  extra_policy_json = data.aws_iam_policy_document.read_uploads.json
+}
 ```
+
+Without that last line, creating the mapping fails. `extra_policy_json` takes one
+document, so if the function needs more permissions, add them as statements to the
+same one.
 
 Give the queue a `visibility_timeout_seconds` of at least six times the function's
 `timeout`. With a shorter one than the `timeout`, creating the mapping fails. A
@@ -196,8 +205,15 @@ module "export" {
    64 characters: `vlt-us-dev-cicd-mobile-export-exec` for the function
    `vlt-us-dev-mobile-export`. The plan says so. Shorten `service_name`.
 8. **A `log group already exists` error.** The module never deletes its log group,
-   so it is still there after a rename or a destroy. Import it to keep the logs:
-   `terraform import 'module.export.aws_cloudwatch_log_group.this' '/aws/lambda/<function>'`.
+   so it is still there after a rename or a destroy. What to do depends on whether
+   Terraform's state already has a log group for this module:
+   - **It has none,** for example after a destroy. Import the group and keep its logs:
+     `terraform import 'module.export.aws_cloudwatch_log_group.this' '/aws/lambda/<function>'`.
+   - **It has one,** because a service gets an earlier name back. The import then
+     fails. Delete the old group with `aws logs delete-log-group`, if its logs may go.
+     To keep them, first take the current group out of the state with
+     `terraform state rm`, and then import the old one. Nobody manages the current
+     group after that.
 9. **A `kms_key_arn` whose key policy doesn't allow CloudWatch Logs.** Creating the
    log group then fails. The policy must let `logs.<region>.amazonaws.com` use the
    key.
